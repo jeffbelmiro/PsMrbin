@@ -67,7 +67,6 @@
   "error.media": ["Use application/json or text/plain with UTF-8 encoding.", "Usa application/json o text/plain con codificación UTF-8.", "Use application/json ou text/plain com codificação UTF-8.", "Utilisez application/json ou text/plain avec l’encodage UTF-8.", "请使用 UTF-8 编码的 application/json 或 text/plain。"],
   "error.encoding": ["Use UTF-8 encoding.", "Usa la codificación UTF-8.", "Use codificação UTF-8.", "Utilisez l’encodage UTF-8.", "请使用 UTF-8 编码。"],
   "error.json": ["A JSON payload is required.", "Se requiere un cuerpo JSON.", "É necessário enviar um corpo JSON.", "Un corps JSON est requis.", "需要提供 JSON 请求体。"],
-  "error.slugValue": ["Invalid link length.", "Longitud de enlace no válida.", "Tamanho de link inválido.", "Longueur de lien invalide.", "链接长度无效。"],
   "error.missing": ["Paste not found.", "Texto no encontrado.", "Texto não encontrado.", "Texte introuvable.", "未找到文本。"],
   "error.gone": ["This paste expired or was deleted. It cannot be recovered.", "Este texto ha caducado o se ha eliminado. No se puede recuperar.", "Este texto expirou ou foi excluído. Não pode ser recuperado.", "Ce texte a expiré ou a été supprimé. Il est irrécupérable.", "此文本已过期或被删除，无法恢复。"],
   "error.origin": ["Requests from this origin are not allowed.", "No se permiten solicitudes desde este origen.", "Requisições desta origem não são permitidas.", "Les requêtes de cette origine ne sont pas autorisées.", "不允许来自此来源的请求。"],

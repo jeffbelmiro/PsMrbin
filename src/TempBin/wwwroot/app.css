@@ -31,8 +31,6 @@ textarea::placeholder { color: var(--muted); opacity: 1; }
 textarea:focus-visible { outline-offset: -2px; }
 .editor-meta { padding: 12px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); }
 .editor-controls { border-top: 1px solid var(--line); padding: 16px 20px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
-.length-control { min-width: 0; }
-.length-control label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .primary, .copy { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; padding: 10px 16px; border-radius: 5px; line-height: 1.4; font-size: 14px; text-align: center; text-decoration: none; }
 .primary { background: var(--accent); color: #17220d; border: 1px solid var(--accent); font-weight: 650; }
 .primary:hover { background: #d7ffa3; border-color: #d7ffa3; color: #17220d; }
@@ -124,9 +122,6 @@ html:lang(zh-CN) h1 { letter-spacing: 0; }
   textarea { padding: 16px; min-height: 280px; }
   .editor-meta { padding-inline: 16px; }
   .editor-controls { flex-direction: column; align-items: stretch; gap: 16px; }
-  .length-control { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .length-control label { margin: 0; }
-  .length-control select { min-width: 0; }
   .rules dl { display: block; }
   dt { margin-top: 18px; }
   dd { margin-top: 5px; }
