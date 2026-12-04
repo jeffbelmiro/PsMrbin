@@ -25,7 +25,7 @@ You need Docker Engine and Docker Compose v2.
 git clone https://github.com/jeffbelmiro/PsMrbin.git
 cd PsMrbin
 cp .env.example .env
-docker compose up -d --build --wait
+sudo docker compose up -d --build --wait
 ```
 
 Open **http://localhost:8080**. The supplied configuration publishes HTTP and netcat on loopback only. Set `PUBLIC_ORIGIN` and configure your HTTPS proxy before serving a public domain. Redis has no published port.
@@ -48,7 +48,7 @@ sudo bash scripts/docker-clean-start.sh --purge -p psmrbin -f compose.yaml -f co
 
 Keep `TIMEBIN_SECRETS_DIR` available to the process when using that overlay. `COMPOSE_FILE` and `COMPOSE_PROJECT_NAME` environment variables are also supported; `-p` overrides the latter. Compose files and `.env` are resolved from the repository root. Daemon/configuration checks run before deletion; a failure stops the sequence. A later build failure leaves the stack stopped, so plan for downtime. Fix the reported error before retrying.
 
-Normal `docker compose up -d --build --wait` remains available for regular starts. Compose cannot perform host cleanup before its own build; the host script coordinates that sequence. It never uses global Docker prune or mounts the Docker socket in the application. Severe daemon corruption can still require separate Docker maintenance; the script does not reset the Docker daemon.
+Normal `sudo docker compose up -d --build --wait` remains available for regular starts. Compose cannot perform host cleanup before its own build; the host script coordinates that sequence. It never uses global Docker prune or mounts the Docker socket in the application. Severe daemon corruption can still require separate Docker maintenance; the script does not reset the Docker daemon.
 
 ### Browser, curl or netcat
 
