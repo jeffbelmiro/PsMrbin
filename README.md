@@ -30,6 +30,26 @@ docker compose up -d --build --wait
 
 Open **http://localhost:8080**. The supplied configuration publishes HTTP and netcat on loopback only. Set `PUBLIC_ORIGIN` and configure your HTTPS proxy before serving a public domain. Redis has no published port.
 
+### Rebuild from a clean Docker environment
+
+To discard a previous Timebin environment and rebuild on Linux:
+
+```bash
+sudo bash scripts/docker-clean-start.sh --purge
+```
+
+**This deletes every active paste**, the project's containers (including orphan containers), Compose-managed networks and volumes. It then pulls Redis, rebuilds the web image with `--pull --no-cache`, recreates the stack and waits for health checks. The default project name is `psmrbin`; use the same name as your existing deployment. Cached build layers are bypassed, not globally deleted. Resources belonging to other projects, external networks/volumes and host secret files are preserved. An external Redis service, if configured, is not flushed by this script.
+
+For a custom project name or secret-file overlay, pass the same options used for deployment:
+
+```bash
+sudo bash scripts/docker-clean-start.sh --purge -p psmrbin -f compose.yaml -f compose.secrets.example.yaml
+```
+
+Keep `TIMEBIN_SECRETS_DIR` available to the process when using that overlay. `COMPOSE_FILE` and `COMPOSE_PROJECT_NAME` environment variables are also supported; `-p` overrides the latter. Compose files and `.env` are resolved from the repository root. Daemon/configuration checks run before deletion; a failure stops the sequence. A later build failure leaves the stack stopped, so plan for downtime. Fix the reported error before retrying.
+
+Normal `docker compose up -d --build --wait` remains available for regular starts. Compose cannot perform host cleanup before its own build; the host script coordinates that sequence. It never uses global Docker prune or mounts the Docker socket in the application. Severe daemon corruption can still require separate Docker maintenance; the script does not reset the Docker daemon.
+
 ### Browser, curl or netcat
 
 Create a paste:

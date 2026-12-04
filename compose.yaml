@@ -1,3 +1,6 @@
+# Clean rebuild with project-scoped data purge:
+# sudo bash scripts/docker-clean-start.sh --purge
+# Normal `docker compose up` does not purge data. See README for overrides.
 services:
   web:
     build: .

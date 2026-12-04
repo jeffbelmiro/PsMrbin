@@ -30,6 +30,8 @@ jobs:
     needs: secrets
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: psmrbin
     services:
       redis:
         image: redis:7.4-alpine
@@ -43,6 +45,8 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - run: dotnet restore
+      - name: Verify clean-start command boundaries without Docker access
+        run: python3 tests/test_clean_start.py
       - run: dotnet build -c Release --no-restore -p:EnableNETAnalyzers=true -p:AnalysisLevel=latest
       - run: dotnet test -c Release --no-build --logger trx
         env:
@@ -89,5 +93,7 @@ jobs:
           done
       - name: Verify result-page curl examples
         run: python3 tests/smoke_examples.py
+      - name: Verify clean-start purge and project isolation
+        run: python3 tests/smoke_clean_start.py
       - if: always()
         run: docker compose down
